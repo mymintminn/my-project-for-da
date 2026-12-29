@@ -1,7 +1,7 @@
 -- QS1 What are the top 5 best-selling albums by total sales?
 SELECT 
 	alb.Title as Album_Names, 
-  SUM(inv_i.UnitPrice * inv_i.Quantity) as Total_Sale
+  	SUM(inv_i.UnitPrice * inv_i.Quantity) as Total_Sale
 FROM albums as alb
 join tracks as tra on alb.AlbumId = tra.AlbumId
 join invoice_items AS inv_i on tra.TrackId = inv_i.TrackId
@@ -15,9 +15,9 @@ LIMIT 5;
 SELECT 
 	cus.CustomerId,
 	cus.firstname || ' ' || cus.LastName AS customer_name,
-  cus.Country,
-  cus.firstname || '_' || cus.LastName || '@zmail.com' AS email_newsletter,
-  SUM(inv.Total) AS Total_Spending
+  	cus.Country,
+  	cus.firstname || '_' || cus.LastName || '@zmail.com' AS email_newsletter,
+  	SUM(inv.Total) AS Total_Spending
 FROM customers as cus
 join invoices as inv on cus.CustomerId = inv.CustomerId
 WHERE cus.Country <> 'USA'
@@ -29,8 +29,8 @@ LIMIT 10;
 
 SELECT 
 	cus.City,
-  --cus.Country,
-  ROUND(SUM(inv.Total),2) AS Total_Spending
+ 	--cus.Country,
+  	ROUND(SUM(inv.Total),2) AS Total_Spending
 FROM customers AS cus
 JOIN invoices as inv ON cus.CustomerId = inv.CustomerId
 WHERE inv.InvoiceDate BETWEEN '2013-01-01' AND '2013-12-31'
@@ -41,8 +41,8 @@ limit 10;
 -- QS4 Categorize customers by total spending into High (≥ $45), Medium ($38–$44.99), and Low (< $38) spending groups.
 SELECT
 	cus.CustomerId,
-  cus.FirstName || ' ' || cus.LastName as customer_name,
-  ROUND(sum(inv.Total),2) as total_spending,
+ 	cus.FirstName || ' ' || cus.LastName as customer_name,
+  	ROUND(sum(inv.Total),2) as total_spending,
   case 
     when sum(inv.Total) >= 45 THEN 'high_spending'
     WHEN sum(inv.Total) >= 38 THEN 'medium_spending'
@@ -61,7 +61,7 @@ order by total_spending desc;
 
 SELECT 
 	gen.Name as music_genres,
-  ROUND(sum(inv_i.UnitPrice*inv_i.Quantity),2) as total_spending
+  	ROUND(sum(inv_i.UnitPrice*inv_i.Quantity),2) as total_spending
 from genres as gen
 join tracks as tra on gen.GenreId = tra.GenreId
 join invoice_items as inv_i on tra.TrackId = inv_i.TrackId
