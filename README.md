@@ -5,18 +5,17 @@ Welcome to my data analytics portfolio! This is where I share my personal projec
 
 🛠️ Technical Skills
 
-Python
-
-R
-
-SQL
-
-Excel
+1. Google Sheet/ Excel
+2. SQL
+3. R
+4. Python
+5. Google Studio (visualization)
+6. Machine Learning
 
 📂 My Projects
-
 Explore my projects in data analytics, economic research, and machine learning.
 
 📫 Contact Me
 
-Email: [Your email]
+Email: archawee.e@gmail.com
+LinkedIn: Archawee Eiamsoonthonchai
